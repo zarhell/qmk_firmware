@@ -1,5 +1,7 @@
 #pragma once
 
+#define ALGR_TAB RALT_T(KC_TAB)
+
 enum custom_keycodes {
     LLOCK = SAFE_RANGE,
 

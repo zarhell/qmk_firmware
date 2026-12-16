@@ -15,3 +15,9 @@ extern const uint16_t PROGMEM left_colon[];
 
 extern const uint16_t PROGMEM left_apos[];
 extern const uint16_t PROGMEM left_caps[];
+extern const uint16_t PROGMEM left_expo[];
+
+// Modificadores sostenidos con la mano izquierda: columna 0 + pulgar exterior
+extern const uint16_t PROGMEM left_ctrl[];
+extern const uint16_t PROGMEM left_alt[];
+extern const uint16_t PROGMEM left_ctrl_alt[];

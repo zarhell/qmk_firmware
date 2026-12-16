@@ -25,3 +25,8 @@ extern const uint16_t PROGMEM left_eq[];
 extern const uint16_t PROGMEM left_min[];
 extern const uint16_t PROGMEM left_unds[];
 extern const uint16_t PROGMEM left_plus[];
+
+extern const uint16_t PROGMEM left_lbrc[];
+extern const uint16_t PROGMEM left_rbrc[];
+extern const uint16_t PROGMEM left_lprn[];
+extern const uint16_t PROGMEM left_rprn[];

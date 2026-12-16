@@ -42,6 +42,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define ONESHOT_TIMEOUT  800
 #define COMBO_TERM       35
 #define COMBO_STRICT_TIMER
+#define COMBO_TERM_PER_COMBO
 
 #define SPLIT_LAYER_STATE_ENABLE
 // OLED: la secundaria necesita WPM y actividad del master

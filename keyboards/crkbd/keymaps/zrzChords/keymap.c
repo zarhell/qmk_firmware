@@ -10,7 +10,6 @@
 #include "combos/combos_control.h"
 
 #define GUI_QT   LGUI_T(KC_QUOT)
-#define ALGR_TAB RALT_T(KC_TAB)
 
 #define D_HOME   KC_HOME
 #define D_END    KC_END
@@ -49,6 +48,17 @@
 
 combo_t key_combos[] = {
 
+    // Modificadores izquierdos (la de 3 teclas va antes que las de 2)
+    COMBO(left_ctrl_alt,  LCA(KC_NO)),
+    COMBO(left_ctrl,      KC_LCTL),
+    COMBO(left_alt,       KC_LALT),
+
+    // Brackets
+    COMBO(left_lbrc,      KC_LBRC),
+    COMBO(left_rbrc,      KC_RBRC),
+    COMBO(left_lprn,      KC_LPRN),
+    COMBO(left_rprn,      KC_RPRN),
+
     COMBO(left_slsh,          KC_SLSH),
     COMBO(left_bsls,          KC_BSLS),
     COMBO(left_pipe,          KC_PIPE),
@@ -71,7 +81,7 @@ combo_t key_combos[] = {
     COMBO(left_plus,          KC_PLUS),
 
     COMBO(left_comma,   KC_COMMA),
-    COMBO(left_dot,     KC_DOT),
+    COMBO(left_dot,     KC_PDOT),
     COMBO(left_semi,    KC_SCLN),
     COMBO(left_colon,   KC_COLON),
     COMBO(left_quote,   KC_DQUO),
@@ -82,6 +92,7 @@ combo_t key_combos[] = {
     COMBO(t_SPC_DEL,      KC_DEL),
     COMBO(n_ENT_spc,      KC_SPC),
     COMBO(left_caps,        CW_TOGG),
+    COMBO(left_expo,        KC_F15),
 
 };
 
@@ -238,6 +249,12 @@ bool caps_word_press_user(uint16_t keycode) {
         default:
             return false;
     }
+}
+
+// Los combos de modificadores toleran 50 ms (pulgar + meñique no llegan siempre a la vez)
+uint16_t get_combo_term(uint16_t index, combo_t *combo) {
+    if (combo->keycode == KC_LCTL || combo->keycode == KC_LALT || combo->keycode == LCA(KC_NO)) return 50;
+    return COMBO_TERM;
 }
 
 uint16_t get_combo_len(void) {

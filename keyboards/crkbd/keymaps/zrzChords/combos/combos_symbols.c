@@ -22,3 +22,11 @@ const uint16_t PROGMEM left_eq[]   = { KC_E, KC_T,        COMBO_END };
 const uint16_t PROGMEM left_min[]  = { KC_F, KC_G,        COMBO_END };
 const uint16_t PROGMEM left_unds[] = { KC_V, KC_B,        COMBO_END };
 const uint16_t PROGMEM left_plus[] = { KC_D, KC_F, KC_G, COMBO_END };
+
+// Brackets (capa 0). [ ] sin dos teclas en comun con otros combos; ( ) si comparten pares
+// [ W+A+Z  ] Q+S+X  ( X+C+D  ) S+D+C
+// Llaves: Shift derecho + [ / ] (no hay combos propios)
+const uint16_t PROGMEM left_lbrc[] = { KC_W, KC_A, KC_Z, COMBO_END };
+const uint16_t PROGMEM left_rbrc[] = { KC_Q, KC_S, KC_X, COMBO_END };
+const uint16_t PROGMEM left_lprn[] = { KC_X, KC_C, KC_D, COMBO_END };
+const uint16_t PROGMEM left_rprn[] = { KC_S, KC_D, KC_C, COMBO_END };
