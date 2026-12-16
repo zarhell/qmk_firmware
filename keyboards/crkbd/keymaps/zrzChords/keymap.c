@@ -11,14 +11,41 @@
 
 #define GUI_QT   LGUI_T(KC_QUOT)
 #define ALGR_TAB RALT_T(KC_TAB)
-#define UNDO     LCTL(KC_Z)
-#define CUT      LGUI(KC_X)
-#define COPY     LGUI(KC_C)
-#define PASTE    LGUI(KC_V)
-#define CLIP_HIST LGUI(LCTL(KC_V))
 
 #define D_HOME   KC_HOME
 #define D_END    KC_END
+
+// Navegación entre workspaces/monitores (capa 1, mano izquierda)
+#define WS_PREV     LGUI(LSFT(KC_TAB))          // Workspace anterior
+#define WS_NEXT     LGUI(KC_TAB)                 // Workspace siguiente
+#define MON_PREV    LSFT(LCTL(LALT(KC_TAB)))     // Foco: monitor anterior
+#define MON_NEXT    LCTL(LALT(KC_TAB))           // Foco: monitor siguiente
+#define MOVE_MON_L  LGUI(LCTL(LSFT(KC_LEFT)))    // Mover ventana al monitor izq.
+#define MOVE_MON_R  LGUI(LCTL(LSFT(KC_RIGHT)))   // Mover ventana al monitor der.
+
+// Gestión de ventanas (capa 4)
+#define CLOSE_WIN    LGUI(KC_Q)
+#define FLOAT_TGL    LGUI(KC_T)
+#define FULLSCREEN   LGUI(KC_F)
+#define TILED_FS     LGUI(LCTL(KC_F))
+#define SCRATCH_TGL  LGUI(KC_S)
+#define SCRATCH_MOVE LGUI(LALT(KC_S))
+#define GROUP_TGL    LGUI(KC_G)
+#define GROUP_OUT    LGUI(LALT(KC_G))
+#define LAYOUT_BACK  LGUI(LALT(KC_L))
+#define LAYOUT_CYCLE LGUI(KC_L)
+#define SPLIT_TGL    LGUI(KC_J)
+#define MINIMIZE     LGUI(KC_M)
+#define POPOUT       LGUI(KC_O)
+#define TRANSP_TGL   LGUI(KC_BSPC)
+#define FOCUS_L      LGUI(KC_LEFT)
+#define FOCUS_R      LGUI(KC_RIGHT)
+#define FOCUS_U      LGUI(KC_UP)
+#define FOCUS_D      LGUI(KC_DOWN)
+#define SWAP_L       LGUI(LSFT(KC_LEFT))
+#define SWAP_R       LGUI(LSFT(KC_RIGHT))
+#define SWAP_U       LGUI(LSFT(KC_UP))
+#define SWAP_D       LGUI(LSFT(KC_DOWN))
 
 combo_t key_combos[] = {
 
@@ -76,7 +103,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
      ALGR_TAB,  KC_A,      KC_S,      KC_D,      KC_F,      KC_G,          KC_H,      KC_J,      KC_K,      KC_L,      KC_RCTL,   GUI_QT,
   // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-     KC_LSFT,   KC_Z,      KC_X,      KC_C,      KC_V,      KC_B,           KC_N,      KC_M,      KC_COMM,   KC_DOT,    KC_RALT,   KC_RSFT,
+     KC_LSFT,   KC_Z,      KC_X,      KC_C,      KC_V,      KC_B,           KC_N,      KC_M,      KC_COMM,   KC_PDOT,   KC_RALT,   KC_RSFT,
   // ╰──────────┴──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────┴──────────╯
                                        GUI_CTL,   MO1_ALT,   KC_SPC,               KC_ENT,   MO1_MS,   MO(2)
   //                                  ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
@@ -87,11 +114,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 /* ========================================================================== */
 [1] = LAYOUT_split_3x6_3(
   // ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮
-     _______,   D_HOME,   KC_UP,        D_END,     XXXXXXX,   LLOCK,          LLOCK,     KC_7,      KC_8,      KC_9,      XXXXXXX,   _______,
+     MOVE_MON_L, D_HOME,   KC_UP,        D_END,     MOVE_MON_R, LLOCK,          LLOCK,     KC_7,      KC_8,      KC_9,      XXXXXXX,   _______,
   // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-     WIN_SWAP,  KC_LEFT,   KC_DOWN,   KC_RIGHT,  CLIP_HIST, XXXXXXX,        XXXXXXX,   KC_4,      KC_5,      KC_6,      _______,   _______,
+     MON_PREV,  KC_LEFT,   KC_DOWN,   KC_RIGHT,  MON_NEXT,  XXXXXXX,        XXXXXXX,   KC_4,      KC_5,      KC_6,      _______,   _______,
   // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-     _______,   UNDO,      CUT,       COPY,      PASTE,     XXXXXXX,        KC_0,      KC_1,      KC_2,      KC_3,      _______,   _______,
+     _______,   WS_PREV,   XXXXXXX,   WS_NEXT,   XXXXXXX,   XXXXXXX,        KC_0,      KC_1,      KC_2,      KC_3,      _______,   _______,
   // ╰──────────┴──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────┴──────────╯
                                        _______,   _______,   _______,         _______,   _______,   _______
   //                                  ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
@@ -125,19 +152,34 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ╰──────────┴──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────┴──────────╯
                                        _______,   _______,   _______,         _______,   _______,   _______
   //                                  ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
+),
+
+/* ========================================================================== */
+/* LAYER 4 — GESTIÓN DE VENTANAS (reemplaza el modo Blender, nunca usado)     */
+/* ========================================================================== */
+[4] = LAYOUT_split_3x6_3(
+  // ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮
+     _______,   CLOSE_WIN, LAYOUT_BACK, TILED_FS,  GROUP_OUT, FLOAT_TGL,      SWAP_L,    SWAP_D,    SWAP_U,    SWAP_R,    POPOUT,    TRANSP_TGL,
+  // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
+     _______,   XXXXXXX,   SCRATCH_TGL, SCRATCH_MOVE, FULLSCREEN, GROUP_TGL,  FOCUS_L,   FOCUS_D,   FOCUS_U,   FOCUS_R,   _______,   _______,
+  // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
+     _______,   XXXXXXX,   XXXXXXX,   XXXXXXX,   XXXXXXX,   XXXXXXX,        SPLIT_TGL, MINIMIZE,  LAYOUT_CYCLE, XXXXXXX, _______,   _______,
+  // ╰──────────┴──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────┴──────────╯
+                                       _______,   _______,   _______,         _______,   _______,   _______
+  //                                  ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
 )
 
 };
 
-const uint8_t PROGMEM ledmap[3][42] = {
+const uint8_t PROGMEM ledmap[4][42] = {
 
-{   // Layer 1: solo flechas iluminadas a la izquierda (L) + Números (R)
-    // top   L: GUI   | D_HOME | UP    | D_END  | ___  | LLOCK     top   R: LLOCK | 7    | 8    | 9    | ___  | BSPC
-    ___off___, ___off___, MG_BLUE, ___off___, ___off___, ___off___,    ___off___, MG_RED, MG_RED, MG_RED, ___off___, ___off___,
-    // home  L: SWAP  | LEFT   | DOWN  | RIGHT  | CLIP | PGUP      home  R: ___  | 4    | 5    | 6    | ___  | ___
-    ___off___, MG_BLUE, MG_BLUE, MG_BLUE, ___off___, ___off___,      ___off___, MG_RED, MG_RED, MG_RED, ___off___, ___off___,
-    // bot   L: ___   | UNDO   | CUT   | COPY   | PASTE| PGDN      bot   R: 0     | 1    | 2    | 3    | ___  | ___
-    ___off___, ___off___, ___off___, ___off___, ___off___, ___off___,    MG_RED, MG_RED, MG_RED, MG_RED, ___off___, ___off___,
+{   // Layer 1: flechas (L) + navegación workspaces/monitores (L) + Números (R)
+    // top   L: MON_L  | D_HOME | UP    | D_END  | MON_R| LLOCK     top   R: LLOCK | 7    | 8    | 9    | ___  | BSPC
+    MG_PURPLE, ___off___, MG_BLUE, ___off___, MG_PURPLE, ___off___,    ___off___, MG_RED, MG_RED, MG_RED, ___off___, ___off___,
+    // home  L: MONPREV| LEFT   | DOWN  | RIGHT  | MONNEXT| ___     home  R: ___  | 4    | 5    | 6    | ___  | ___
+    MG_PURPLE, MG_BLUE, MG_BLUE, MG_BLUE, MG_PURPLE, ___off___,      ___off___, MG_RED, MG_RED, MG_RED, ___off___, ___off___,
+    // bot   L: ___    | WS_PREV| ___   | WS_NEXT| ___  | ___       bot   R: 0     | 1    | 2    | 3    | ___  | ___
+    ___off___, MG_CYAN, ___off___, MG_CYAN, ___off___, ___off___,    MG_RED, MG_RED, MG_RED, MG_RED, ___off___, ___off___,
     // thumb L: ___  | ___  | ___                                   thumb R: ___  | ___  | ___
                                ___off___, ___off___, ___off___,                                ___off___, ___off___, ___off___
 },
@@ -160,6 +202,17 @@ const uint8_t PROGMEM ledmap[3][42] = {
     ___off___, ___off___, ___off___, ___off___, ___off___, ___off___,    ___off___, MG_BLUE, ___off___, MG_BLUE, ___off___, ___off___,
     // bot   L: ___   | (      | )      | ___     | ___     | ___        bot   R: ___  | SW   | S    | SE   | ___  | ___
     ___off___, ___off___, ___off___, ___off___, ___off___, ___off___,    ___off___, MG_BLUE, MG_BLUE, MG_BLUE, ___off___, ___off___,
+    // thumb L: ___  | ___  | ___                                   thumb R: ___  | ___  | ___
+                               ___off___, ___off___, ___off___,                                ___off___, ___off___, ___off___
+},
+
+{   // Layer 4: gestión de ventanas (L+R) — foco/swap direccional, float/full/group/scratchpad
+    // top   L: ___  | CLOSE | LBACK | TILEDFS| UNGROUP| FLOAT    top   R: SWAPL | SWAPD| SWAPU | SWAPR | POPOUT| TRANSP
+    ___off___, MG_RED, MG_BLUE, MG_BLUE, MG_BLUE, MG_BLUE,         MG_PURPLE, MG_PURPLE, MG_PURPLE, MG_PURPLE, MG_BLUE, MG_BLUE,
+    // home  L: ___  | ___   | SCRATCH| SCR_MOVE| FULLSC| GROUP   home  R: FOCUSL| FOCUSD| FOCUSU| FOCUSR| ___  | ___
+    ___off___, ___off___, MG_BLUE, MG_BLUE, MG_BLUE, MG_BLUE,      MG_CYAN, MG_CYAN, MG_CYAN, MG_CYAN, ___off___, ___off___,
+    // bot   L: ___  | ___   | ___   | ___   | ___   | ___         bot   R: SPLIT | MINIM| LAYOUT| ___  | ___  | ___
+    ___off___, ___off___, ___off___, ___off___, ___off___, ___off___,    MG_BLUE, MG_BLUE, MG_BLUE, ___off___, ___off___, ___off___,
     // thumb L: ___  | ___  | ___                                   thumb R: ___  | ___  | ___
                                ___off___, ___off___, ___off___,                                ___off___, ___off___, ___off___
 }
@@ -194,13 +247,6 @@ uint16_t get_combo_len(void) {
 void matrix_scan_user(void) {
     layer_lock_task();
     gui_ctl_task();
-}
-
-layer_state_t layer_state_set_user(layer_state_t state) {
-    if (!layer_state_cmp(state, 1)) {
-        win_swap_cancel();
-    }
-    return state;
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t* record) {

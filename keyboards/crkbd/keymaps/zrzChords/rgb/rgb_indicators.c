@@ -13,9 +13,9 @@ static const uint8_t PROGMEM led_palette[][3] = {
     {153, 153, 153},  // C_WHITE
 };
 
-// Background color per layer 0..3
-static const uint8_t PROGMEM layer_bg[] = {C_PURPLE, C_BLUE, C_RED, C_CYAN};
-#define LAYER_BG_COUNT 4
+// Background color per layer 0..4
+static const uint8_t PROGMEM layer_bg[] = {C_PURPLE, C_BLUE, C_RED, C_CYAN, C_WHITE};
+#define LAYER_BG_COUNT 5
 
 static void set_led_color_for_key(uint8_t ledmapIdx, uint8_t keyIndex, uint8_t ledIndex, uint8_t led_min, uint8_t led_max) {
     uint8_t c = pgm_read_byte(&ledmap[ledmapIdx][keyIndex]);
@@ -58,7 +58,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 
         if (layerNum == 0) {
             RGB_MATRIX_INDICATOR_SET_COLOR(ledIndex, 0, 0, 0);
-        } else if (layerNum <= 3) {
+        } else if (layerNum <= 4) {
             set_led_color_for_key(layerNum - 1, keyIndex, ledIndex, led_min, led_max);
         }
     }

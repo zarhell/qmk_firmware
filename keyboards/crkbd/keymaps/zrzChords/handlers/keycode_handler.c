@@ -119,17 +119,6 @@ static void mouse_virtual(uint16_t keycode, keyrecord_t *record) {
     mousekey_send();
 }
 
-// WIN_SWAP: Super+Tab (workspace siguiente; con Shift izq. fisico, anterior). Super queda
-// presionado hasta salir de la capa 1 o pulsar otra tecla
-static bool swap_active = false;
-
-void win_swap_cancel(void) {
-    if (swap_active) {
-        unregister_code(KC_LGUI);
-        swap_active = false;
-    }
-}
-
 static uint8_t mod_state;
 
 bool handle_keycode(uint16_t keycode, keyrecord_t *record) {
@@ -137,7 +126,6 @@ bool handle_keycode(uint16_t keycode, keyrecord_t *record) {
         if (keycode != GUI_CTL) gui_super_start();
         if (keycode != GUI_CTL && keycode != MO1_ALT) dbl_dirty = true;
         if (keycode != KC_LSFT) lsft_dirty = true;
-        if (keycode != WIN_SWAP && keycode != KC_LSFT) win_swap_cancel();
     }
 
     if (!process_layer_lock(keycode, record, LLOCK)) return false;
@@ -229,17 +217,7 @@ bool handle_keycode(uint16_t keycode, keyrecord_t *record) {
             return false;
 
         case MO1_MS:
-            mo1_dbl(&mo1r_dt, &mo1r_unlocked, record, -1, 0);
-            return false;
-
-        case WIN_SWAP:
-            if (record->event.pressed) {
-                if (!swap_active) {
-                    swap_active = true;
-                    register_code(KC_LGUI);
-                }
-                tap_code(KC_TAB);
-            }
+            mo1_dbl(&mo1r_dt, &mo1r_unlocked, record, 4, 0);
             return false;
     }
 

@@ -5,7 +5,7 @@
 // Pantallas 128x32 en vertical (rotacion 270 -> 32x128 px).
 // Master: capa, modificadores, Layer Lock. Secundaria: WPM y gato animado.
 
-#define NUM_LAYERS 4
+#define NUM_LAYERS 5
 
 // ---------------------------------------------------------------------------
 // Fuente 5x7 (filas de 5 bits): 0-9 y A-Z
@@ -42,7 +42,7 @@ static const uint8_t PROGMEM font5x7[27][5] = {
     {0x61, 0x51, 0x49, 0x45, 0x43}, // Z
 };
 
-static const char *const layer_names[NUM_LAYERS] = {"BASE", "NAV", "FN", "MOUSE"};
+static const char *const layer_names[NUM_LAYERS] = {"BASE", "NAV", "FN", "MOUSE", "MON"};
 
 // ---------------------------------------------------------------------------
 // Primitivas de dibujo
@@ -126,11 +126,12 @@ static void draw_master(uint8_t layer, uint8_t mods, bool lock) {
     char n[2] = {'0' + layer, 0};
     draw_text_center(n, 11, 4, true);
     draw_text_center(layer_names[layer], 42, 1, true);
+    // 5 capas: puntos de 5px con paso de 6px para que quepan en los 32px de ancho.
     for (uint8_t i = 0; i < NUM_LAYERS; i++) {
         if (i == layer) {
-            fill_rect(1 + i * 8, 52, 6, 3, true);
+            fill_rect(1 + i * 6, 52, 5, 3, true);
         } else {
-            frame_rect(1 + i * 8, 52, 6, 3, true);
+            frame_rect(1 + i * 6, 52, 5, 3, true);
         }
     }
 
